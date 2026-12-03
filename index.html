@@ -2,1697 +2,852 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#05030c">
-<title>RASYA TOGEL — Simulasi Angka Premium</title>
-
-<!-- GSAP + ScrollTrigger + Lenis (defer biar non-blocking) -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.0.42/dist/lenis.min.js" defer></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rasya Store — Panel Free Fire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   RASYA TOGEL — Design System
+   RESET
    ============================================================ */
-:root{
-  --bg:#05030c;
-  --card-a:rgba(31,20,60,.82);
-  --card-b:rgba(11,7,24,.92);
-  --border:rgba(168,85,247,.24);
-  --border-strong:rgba(168,85,247,.55);
-  --purple:#a855f7;
-  --purple-d:#7c3aed;
-  --neon:#c084fc;
-  --gold:#ffd166;
-  --gold-d:#f5a623;
-  --blue:#38bdf8;
-  --text:#ece9f7;
-  --muted:#9b93b8;
-  --win:#2ee6a8;
-  --lose:#ff5c7a;
-  --r-lg:22px;
-  --r-md:14px;
-  --r-sm:10px;
-  --shadow:0 18px 46px -22px rgba(124,58,237,.85);
-  --font:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+  background:#07060f;
+  scroll-behavior:auto;
 }
 
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
 body{
-  font-family:var(--font);
-  background:var(--bg);
-  color:var(--text);
+  font-family:'Poppins',system-ui,-apple-system,sans-serif;
+  color:#e9e9f5;
   min-height:100vh;
   overflow-x:hidden;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-
-body::before{
-  content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(circle at 12% 8%, rgba(124,58,237,.38), transparent 42%),
-    radial-gradient(circle at 88% 2%, rgba(56,189,248,.16), transparent 38%),
-    radial-gradient(circle at 50% 105%, rgba(168,85,247,.24), transparent 55%),
-    radial-gradient(circle at 78% 62%, rgba(255,209,102,.07), transparent 40%);
-}
-body::after{
-  content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(168,85,247,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(168,85,247,.055) 1px, transparent 1px);
-  background-size:52px 52px;
-  -webkit-mask-image:radial-gradient(circle at 50% 35%, #000 10%, transparent 72%);
-  mask-image:radial-gradient(circle at 50% 35%, #000 10%, transparent 72%);
-  animation:gridDrift 30s linear infinite;
-}
-@keyframes gridDrift{to{background-position:52px 52px, 52px 52px}}
-
-.hidden{display:none !important}
-.hint{color:var(--muted);font-size:12.5px;line-height:1.55}
-.label{
-  display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);margin:0 0 9px 2px;
+    radial-gradient(900px 600px at 15% -5%, rgba(168,85,247,.20), transparent 60%),
+    radial-gradient(800px 600px at 85% 0%, rgba(34,211,238,.16), transparent 60%);
+  background-attachment:fixed;
 }
 
-/* ---------- Word reveal (GSAP) ---------- */
-.split-wrap{display:inline}
-.word{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em}
-.word-inner{display:inline-block;will-change:transform;transform-origin:50% 100%}
+/* background image layer */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(7,6,15,.86), rgba(7,6,15,.94)),
+    url('https://cdn.zass.in/wpDUN0E8wD.jpg') center/cover no-repeat;
+  pointer-events:none;
+}
+
+body.locked{overflow:hidden;height:100vh}
+a{text-decoration:none;color:inherit}
 
 /* ============================================================
-   AUTH SCREEN
+   INTRO / WELCOME (GAYA PS2)
    ============================================================ */
-#authScreen{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
-.auth-card{
-  width:100%;max-width:430px;position:relative;
-  background:linear-gradient(165deg, var(--card-a), var(--card-b));
-  border:1px solid var(--border);
-  border-radius:26px;padding:34px 28px 30px;
-  box-shadow:var(--shadow), 0 0 0 1px rgba(255,255,255,.03) inset;
-  backdrop-filter:blur(16px);
+#intro{
+  position:fixed;inset:0;z-index:9999;background:#000;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 1s ease, visibility 1s ease;
 }
-.auth-card::before{
-  content:'';position:absolute;inset:-1px;border-radius:26px;pointer-events:none;
-  background:linear-gradient(140deg, rgba(168,85,247,.5), transparent 38%, transparent 62%, rgba(255,209,102,.32));
-  -webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  padding:1px;opacity:.85;
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#ps2canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.intro-content{
+  position:relative;z-index:2;text-align:center;padding:20px;
+  opacity:0;
+  animation:introAppear 1.8s cubic-bezier(.2,.8,.2,1) .9s forwards;
 }
-.brand{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:6px}
-.brand-logo{
-  width:46px;height:46px;border-radius:14px;flex:0 0 auto;
-  display:grid;place-items:center;font-weight:900;font-size:20px;color:#0b0518;
-  background:linear-gradient(140deg,var(--gold),var(--gold-d) 55%,#b478ff);
-  box-shadow:0 0 26px -4px rgba(255,209,102,.85);
-  animation:logoPulse 3.4s ease-in-out infinite;
-}
-@keyframes logoPulse{
-  0%,100%{box-shadow:0 0 22px -6px rgba(255,209,102,.7)}
-  50%{box-shadow:0 0 34px -2px rgba(192,132,252,.95)}
-}
-.brand-text{font-size:23px;font-weight:900;letter-spacing:.06em}
-.brand-text span{
-  background:linear-gradient(92deg,var(--gold),#fff3c9 45%,var(--neon));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.auth-sub{
-  text-align:center;color:var(--muted);font-size:12.5px;
-  letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px;
+@keyframes introAppear{
+  0%{opacity:0;transform:scale(.85)}
+  60%{opacity:1;transform:scale(1.03)}
+  100%{opacity:1;transform:scale(1)}
 }
 
-.tabs{display:flex;gap:6px;background:rgba(255,255,255,.045);padding:5px;border-radius:14px;margin-bottom:22px}
-.tabs button{
-  flex:1;padding:11px;border:0;border-radius:10px;cursor:pointer;
-  background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;
-  font-family:var(--font);transition:.28s;
+.ps2-orb{
+  display:block;width:74px;height:74px;margin:0 auto 28px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%, #b7ecff 0%, #3b82f6 42%, #0b2a6b 78%, #04102b 100%);
+  box-shadow:
+    0 0 30px rgba(59,130,246,.9),
+    0 0 80px rgba(37,99,235,.6),
+    0 0 140px rgba(37,99,235,.35),
+    inset 0 -8px 20px rgba(0,0,0,.6),
+    inset 0 6px 18px rgba(255,255,255,.35);
+  animation:orbFloat 2.8s ease-in-out infinite;
 }
-.tabs button.active{
-  background:linear-gradient(140deg,var(--purple-d),var(--purple));
-  color:#fff;box-shadow:0 0 20px -6px var(--purple);
-}
-
-.field{margin-bottom:15px}
-.input{
-  width:100%;padding:13px 15px;border-radius:var(--r-md);
-  background:rgba(255,255,255,.045);
-  border:1px solid rgba(168,85,247,.22);
-  color:var(--text);font-size:15px;font-family:var(--font);
-  transition:.25s;outline:none;
-}
-.input::placeholder{color:#6c6488}
-.input:focus{
-  border-color:var(--purple);
-  background:rgba(168,85,247,.1);
-  box-shadow:0 0 0 4px rgba(168,85,247,.14), 0 0 22px -8px var(--purple);
+@keyframes orbFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-12px) scale(1.06)}
 }
 
-.btn-primary{
-  width:100%;padding:14px;border:0;border-radius:var(--r-md);cursor:pointer;
-  font-family:var(--font);font-weight:800;font-size:14.5px;letter-spacing:.1em;
-  color:#0a0418;
-  background:linear-gradient(135deg,var(--gold) 0%,#ffe9a8 40%,var(--gold-d) 100%);
-  box-shadow:0 0 26px -6px rgba(255,209,102,.9), 0 10px 30px -14px rgba(255,209,102,.8);
-  transition:.25s;position:relative;overflow:hidden;
+.intro-title{
+  font-family:'Orbitron',sans-serif;font-weight:800;
+  font-size:clamp(1.7rem, 6.5vw, 3.4rem);
+  letter-spacing:.16em;color:#eaf6ff;
+  text-shadow:
+    0 0 14px rgba(147,197,253,.95),
+    0 0 40px rgba(59,130,246,.85),
+    0 0 90px rgba(37,99,235,.55);
 }
-.btn-primary:hover{box-shadow:0 0 34px -4px rgba(255,209,102,1),0 14px 34px -14px rgba(255,209,102,.9)}
-.btn-primary:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-.btn-primary::after{
-  content:'';position:absolute;top:0;left:-140%;width:60%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
-  transform:skewX(-20deg);
+.intro-sub{
+  margin-top:14px;font-size:clamp(.55rem, 2.4vw, .8rem);
+  letter-spacing:.55em;text-transform:uppercase;color:#7fb3ff;
+  text-shadow:0 0 18px rgba(59,130,246,.8);
 }
-.btn-primary:not(:disabled):hover::after{animation:sheen .85s ease}
-@keyframes sheen{to{left:150%}}
-
-.btn-ghost{
-  padding:11px 16px;border-radius:var(--r-md);cursor:pointer;
-  font-family:var(--font);font-weight:700;font-size:13px;
-  background:rgba(168,85,247,.12);color:var(--neon);
-  border:1px solid rgba(168,85,247,.35);
-  transition:.25s;
+.intro-load{margin-top:34px;display:flex;gap:9px;justify-content:center}
+.intro-load span{
+  width:7px;height:7px;border-radius:50%;background:#3b82f6;
+  box-shadow:0 0 12px #3b82f6;animation:dotPulse 1.2s ease-in-out infinite;
 }
-.btn-ghost:hover{background:rgba(168,85,247,.24);box-shadow:0 0 20px -6px var(--purple)}
-.btn-danger{
-  padding:11px 16px;border-radius:var(--r-md);cursor:pointer;
-  font-family:var(--font);font-weight:700;font-size:13px;
-  background:rgba(255,92,122,.12);color:var(--lose);
-  border:1px solid rgba(255,92,122,.4);
-  transition:.25s;
+.intro-load span:nth-child(2){animation-delay:.18s}
+.intro-load span:nth-child(3){animation-delay:.36s}
+@keyframes dotPulse{
+  0%,100%{opacity:.25;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.25)}
 }
-.btn-danger:hover{background:rgba(255,92,122,.24);box-shadow:0 0 20px -6px var(--lose)}
-
-.auth-note{
-  margin-top:20px;padding:12px 14px;border-radius:var(--r-md);
-  background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.2);
-  font-size:11.8px;color:#a9c7e8;line-height:1.6;
+.intro-skip{
+  position:absolute;bottom:26px;left:0;right:0;text-align:center;
+  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+  color:#3f5f92;animation:skipBlink 2s ease-in-out infinite;z-index:3;
 }
-.auth-note b{color:var(--blue)}
+@keyframes skipBlink{0%,100%{opacity:.35}50%{opacity:1}}
 
 /* ============================================================
-   LAYOUT
+   HEADER
    ============================================================ */
-.layout{display:flex;min-height:100vh}
+.header{text-align:center;padding:66px 18px 30px;position:relative}
 
-.sidebar{
-  width:252px;flex:0 0 252px;position:fixed;top:0;left:0;bottom:0;z-index:40;
-  padding:26px 18px;display:flex;flex-direction:column;gap:8px;
-  background:linear-gradient(180deg, rgba(24,14,48,.92), rgba(7,4,16,.96));
-  border-right:1px solid rgba(168,85,247,.18);
-  backdrop-filter:blur(18px);
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 16px;
+  border-radius:999px;font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:#c4b5fd;
+  background:rgba(168,85,247,.10);border:1px solid rgba(168,85,247,.35);
+  box-shadow:0 0 22px rgba(168,85,247,.22) inset;
 }
-.sidebar .brand{justify-content:flex-start;margin-bottom:26px}
-.sidebar .brand-text{font-size:18px}
-.nav{display:flex;flex-direction:column;gap:6px;flex:1}
-.nav-item{
-  display:flex;align-items:center;gap:12px;width:100%;
-  padding:12px 14px;border:1px solid transparent;border-radius:var(--r-md);
-  background:transparent;color:var(--muted);cursor:pointer;
-  font-family:var(--font);font-size:14px;font-weight:600;text-align:left;
-  transition:.25s;
-}
-.nav-item svg{width:19px;height:19px;flex:0 0 auto;fill:currentColor;opacity:.85}
-.nav-item:hover{background:rgba(168,85,247,.1);color:var(--text)}
-.nav-item.active{
-  background:linear-gradient(120deg, rgba(124,58,237,.34), rgba(168,85,247,.12));
-  border-color:rgba(168,85,247,.45);color:#fff;
-  box-shadow:0 0 26px -10px var(--purple), inset 0 0 20px -14px var(--neon);
-}
-.nav-item.active svg{fill:var(--gold);opacity:1}
-
-.user-chip{
-  margin-top:14px;padding:12px;border-radius:var(--r-md);
-  background:rgba(255,255,255,.04);border:1px solid rgba(168,85,247,.2);
-  display:flex;align-items:center;gap:11px;
-}
-.avatar{
-  width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
-  font-weight:900;font-size:15px;color:#0a0418;
-  background:linear-gradient(140deg,var(--neon),var(--purple));
-  box-shadow:0 0 18px -5px var(--purple);
-}
-.user-chip .u-name{font-size:13.5px;font-weight:700;line-height:1.2;word-break:break-all}
-.user-chip .u-role{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-
-.content{flex:1;margin-left:252px;padding:28px 30px 40px;max-width:1440px;width:100%}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
-.page-title{font-size:22px;font-weight:800;letter-spacing:.01em}
-.page-title small{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
-
-.balance-pill{
-  display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:999px;
-  background:linear-gradient(120deg, rgba(255,209,102,.14), rgba(168,85,247,.14));
-  border:1px solid rgba(255,209,102,.35);
-  box-shadow:0 0 26px -12px var(--gold);
-}
-.balance-pill .bl-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.balance-pill .bl-value{
-  font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;
-  background:linear-gradient(92deg,var(--gold),#fff2c4);
+.brand{
+  margin-top:20px;font-family:'Orbitron',sans-serif;font-weight:800;
+  font-size:clamp(1.75rem, 7vw, 3rem);letter-spacing:.08em;
+  background:linear-gradient(90deg,#c084fc 0%,#22d3ee 50%,#a855f7 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(168,85,247,.45));
+}
+.tagline{
+  margin-top:12px;font-size:.86rem;color:#9b9bc0;
+  font-weight:300;letter-spacing:.04em;
+}
+.tagline b{color:#22d3ee;font-weight:600}
+
+/* ============================================================
+   SECTION TITLE (word-split by GSAP)
+   ============================================================ */
+.section-title{
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(1rem,4vw,1.35rem);
+  letter-spacing:.16em;color:#e6e6f8;
+  margin-bottom:8px;
+  line-height:1.4;
+  /* space for word mask */
+  padding-bottom:4px;
+}
+.word-wrap{
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:bottom;
+  padding-bottom:.12em;
+  margin-bottom:-.12em;
+}
+.word{display:inline-block;will-change:transform}
+
+.section-sub{
+  text-align:center;font-size:.8rem;color:#8b8bab;
+  margin-bottom:28px;font-weight:300;
+}
+
+/* ============================================================
+   PANELS
+   ============================================================ */
+.panels-wrap{max-width:1140px;margin:0 auto;padding:10px 18px 10px}
+
+.panels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(288px,1fr));
+  gap:24px;
+  padding:22px 0 30px;
 }
 
 .card{
-  position:relative;
-  background:linear-gradient(165deg,var(--card-a),var(--card-b));
-  border:1px solid var(--border);border-radius:var(--r-lg);padding:22px;
-  box-shadow:var(--shadow), 0 0 0 1px rgba(255,255,255,.025) inset;
-  backdrop-filter:blur(14px);overflow:hidden;
+  position:relative;display:flex;flex-direction:column;
+  border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  border:1px solid rgba(255,255,255,.09);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  opacity:0; /* for Motion entrance */
+  transition:border-color .35s ease, box-shadow .35s ease;
+  will-change:transform, opacity;
 }
-.card::before{
-  content:'';position:absolute;top:0;left:12%;right:12%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(192,132,252,.9),transparent);
-  opacity:.75;
+.card.in{opacity:1}
+.card:hover{
+  border-color:var(--accent);
+  box-shadow:0 24px 55px -22px var(--accent), 0 0 0 1px rgba(255,255,255,.05) inset;
+}
+
+.card--purple{--accent:#a855f7;--accent2:#6d28d9}
+.card--cyan  {--accent:#22d3ee;--accent2:#0e7490}
+.card--volt  {--accent:#facc15;--accent2:#ea580c}
+
+/* image + skeleton shimmer */
+.card-img{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#0b0a17;
+}
+.card-img img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+  opacity:0;
+  transition:opacity .5s ease, transform .65s cubic-bezier(.2,.8,.2,1);
+}
+.card-img.loaded img{opacity:1}
+.card:hover .card-img img{transform:scale(1.07)}
+
+/* skeleton shimmer layer */
+.card-img::before{
+  content:'';
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,.02) 0%,
+    rgba(255,255,255,.10) 45%,
+    rgba(255,255,255,.02) 100%
+  );
+  background-size:200% 100%;
+  animation:shimmer 1.4s linear infinite;
+  opacity:1;
+  transition:opacity .5s ease;
+  pointer-events:none;
+}
+.card-img::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, transparent 35%, rgba(7,6,15,.55) 72%, rgba(7,6,15,1) 100%);
+  pointer-events:none;
+  z-index:2;
+}
+.card-img.loaded::before{opacity:0}
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+.card-badge{
+  position:absolute;top:12px;left:12px;z-index:3;
+  padding:5px 12px;border-radius:999px;
+  font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow:0 6px 18px -6px var(--accent);
+}
+
+.card-body{
+  padding:18px 20px 22px;display:flex;flex-direction:column;flex:1;
+  margin-top:-26px;position:relative;z-index:3;
 }
 .card-title{
-  font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--neon);margin-bottom:18px;display:flex;align-items:center;gap:9px;
+  font-family:'Orbitron',sans-serif;font-size:1.16rem;letter-spacing:.09em;
+  color:#fff;text-shadow:0 0 18px var(--accent);
 }
-.card-title::before{
-  content:'';width:4px;height:16px;border-radius:3px;
-  background:linear-gradient(var(--gold),var(--purple));
-  box-shadow:0 0 12px var(--gold);
-}
-
-.hero{
-  display:flex;align-items:center;justify-content:space-between;gap:22px;
-  margin-bottom:20px;flex-wrap:wrap;
-  background:linear-gradient(120deg, rgba(124,58,237,.26), rgba(20,12,42,.92) 55%, rgba(255,209,102,.1));
-}
-.hero .eyebrow{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.hero .balance{
-  font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.1;margin:6px 0 6px;
-  font-variant-numeric:tabular-nums;
-  background:linear-gradient(96deg,var(--gold) 0%,#fff6d6 45%,var(--neon) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 22px rgba(255,209,102,.35));
-}
-.chip-live{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;
-  background:rgba(46,230,168,.1);border:1px solid rgba(46,230,168,.35);color:var(--win);
-}
-.chip-live .dot{
-  width:8px;height:8px;border-radius:50%;background:var(--win);
-  box-shadow:0 0 12px var(--win);animation:blink 1.6s ease-in-out infinite;
-}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-
-.type-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-.type-btn{
-  padding:15px 8px;border-radius:var(--r-md);cursor:pointer;
-  font-family:var(--font);font-weight:900;font-size:17px;letter-spacing:.05em;
-  background:rgba(255,255,255,.04);color:var(--muted);
-  border:1px solid rgba(168,85,247,.2);transition:.28s;position:relative;overflow:hidden;
-}
-.type-btn small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.12em;opacity:.75;margin-top:3px}
-.type-btn:hover{color:var(--text);border-color:rgba(168,85,247,.45)}
-.type-btn.active{
-  color:#0a0418;
-  background:linear-gradient(140deg,var(--neon),var(--purple) 55%,var(--purple-d));
-  border-color:transparent;
-  box-shadow:0 0 30px -8px var(--purple), inset 0 0 22px -12px #fff;
-  transform:translateY(-2px);
+.card-note{
+  margin-top:5px;font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:#7d7d9e;
 }
 
-.number-input{
-  font-size:26px;font-weight:900;letter-spacing:.42em;text-align:center;
-  font-variant-numeric:tabular-nums;padding:14px 10px 14px 20px;
-  color:var(--gold);
+.price-list{
+  list-style:none;display:flex;flex-direction:column;gap:9px;
+  margin:18px 0 20px;
 }
-.number-input::placeholder{letter-spacing:.42em;color:#4b4468}
-
-.bet-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.bet-presets button{
-  padding:10px 4px;border-radius:var(--r-sm);cursor:pointer;
-  font-family:var(--font);font-weight:700;font-size:12.5px;
-  background:rgba(56,189,248,.08);color:#9fd8f5;
-  border:1px solid rgba(56,189,248,.25);transition:.22s;
+.price-list li{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border-radius:13px;font-size:.9rem;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  transition:transform .25s ease, background .25s ease, border-color .25s ease;
 }
-.bet-presets button:hover{background:rgba(56,189,248,.2);box-shadow:0 0 18px -8px var(--blue)}
-.bet-presets button.active{
-  background:linear-gradient(140deg,rgba(56,189,248,.4),rgba(168,85,247,.3));
-  color:#fff;border-color:var(--blue);box-shadow:0 0 22px -8px var(--blue);
+.price-list li:hover{
+  transform:translateX(5px);
+  background:rgba(255,255,255,.085);
+  border-color:var(--accent);
 }
-
-.mult-info{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.mult-info span{
-  font-size:11px;font-weight:700;padding:6px 11px;border-radius:8px;
-  background:rgba(255,209,102,.09);border:1px solid rgba(255,209,102,.25);
-  color:var(--gold);letter-spacing:.06em;
+.price-list .dur{
+  color:#bcbcd8;font-weight:400;display:flex;align-items:center;gap:9px;
 }
-
-.draw-stage{
-  min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:20px;padding:22px 12px;border-radius:var(--r-lg);
-  background:
-    radial-gradient(circle at 50% 45%, rgba(124,58,237,.24), transparent 68%),
-    rgba(0,0,0,.28);
-  border:1px dashed rgba(168,85,247,.28);
-  position:relative;overflow:hidden;
+.price-list .dur::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 10px var(--accent);flex:none;
 }
-.draw-stage::after{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 50% 50%, rgba(192,132,252,.14), transparent 62%);
-  opacity:0;transition:.5s;
-}
-.draw-stage.active::after{opacity:1;animation:stagePulse 1.6s ease-in-out infinite}
-@keyframes stagePulse{0%,100%{opacity:.35}50%{opacity:.9}}
-
-.digits{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;z-index:1}
-.digit{
-  width:66px;height:86px;border-radius:16px;
-  display:grid;place-items:center;
-  font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;
-  background:linear-gradient(165deg,#1d1338,#0b0618);
-  border:1px solid rgba(168,85,247,.38);
-  box-shadow:0 0 26px -8px rgba(168,85,247,.9), inset 0 0 22px rgba(168,85,247,.12);
-  transition:.3s;
-}
-.digit.rolling{
-  color:var(--neon);border-color:var(--purple);
-  animation:digitShake .18s linear infinite;
-}
-@keyframes digitShake{
-  0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}
-}
-.digit.settle{animation:digitPop .5s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes digitPop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-.digit.win{
-  color:#1a1104;
-  background:linear-gradient(165deg,var(--gold),#fff2c0 55%,var(--gold-d));
-  border-color:rgba(255,209,102,.9);
-  box-shadow:0 0 42px -6px rgba(255,209,102,1), inset 0 0 24px rgba(255,255,255,.5);
-}
-.digit.lose{
-  color:#fff;
-  background:linear-gradient(165deg,#3a1024,#1a0510);
-  border-color:rgba(255,92,122,.7);
-  box-shadow:0 0 34px -8px rgba(255,92,122,.95), inset 0 0 22px rgba(255,92,122,.15);
-}
-.digit.empty{
-  color:#3b3455;border-style:dashed;border-color:rgba(168,85,247,.22);
-  box-shadow:none;background:rgba(255,255,255,.02);
+.price-list .price{
+  font-weight:700;color:var(--accent);
+  padding:2px 11px;border-radius:999px;
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(255,255,255,.10);
+  white-space:nowrap;
 }
 
-.draw-status{
-  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);font-weight:700;text-align:center;z-index:1;
+.btn-order{
+  margin-top:auto;display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 16px;border-radius:14px;
+  font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.04em;
+  color:#0b0716;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow:0 12px 30px -14px var(--accent);
+  transition:box-shadow .25s ease, filter .25s ease;
+  will-change:transform;
+}
+.btn-order:hover{
+  filter:brightness(1.1);
+  box-shadow:0 18px 38px -14px var(--accent);
+}
+.btn-order svg{width:18px;height:18px;fill:currentColor}
+
+/* ============================================================
+   KONTAK
+   ============================================================ */
+.contact{max-width:1140px;margin:0 auto;padding:24px 18px 90px}
+
+.contact-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;
+}
+.contact-card{
+  display:flex;align-items:center;gap:15px;padding:18px;border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.09);
+  opacity:0;
+  transition:border-color .3s ease, box-shadow .3s ease;
+  will-change:transform, opacity;
+}
+.contact-card.in{opacity:1}
+.contact-card:hover{
+  border-color:var(--c);
+  box-shadow:0 20px 42px -22px var(--c);
 }
 
-.result-banner{
-  width:100%;padding:0;border-radius:var(--r-md);overflow:hidden;
-  max-height:0;opacity:0;transition:.45s;z-index:1;
+.contact-icon{
+  flex:none;width:46px;height:46px;display:grid;place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg, var(--c), rgba(0,0,0,.35));
+  box-shadow:0 8px 22px -10px var(--c);
 }
-.result-banner.show{max-height:180px;opacity:1;padding:16px;margin-top:4px}
-.result-banner.win{
-  background:linear-gradient(120deg,rgba(46,230,168,.16),rgba(255,209,102,.14));
-  border:1px solid rgba(46,230,168,.45);
-  box-shadow:0 0 34px -14px var(--win);
-}
-.result-banner.lose{
-  background:linear-gradient(120deg,rgba(255,92,122,.14),rgba(124,58,237,.1));
-  border:1px solid rgba(255,92,122,.42);
-  box-shadow:0 0 34px -16px var(--lose);
-}
-.rb-title{
-  font-size:22px;font-weight:900;letter-spacing:.16em;text-align:center;margin-bottom:6px;
-}
-.result-banner.win .rb-title{color:var(--win);text-shadow:0 0 26px rgba(46,230,168,.7)}
-.result-banner.lose .rb-title{color:var(--lose);text-shadow:0 0 26px rgba(255,92,122,.6)}
-.rb-detail{text-align:center;font-size:13px;color:var(--muted)}
-.rb-detail b{color:var(--gold);font-weight:800}
+.contact-icon svg{width:23px;height:23px;fill:#fff}
 
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r-md)}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
-thead th{
-  text-align:left;padding:11px 14px;font-size:10.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--muted);font-weight:800;
-  border-bottom:1px solid rgba(168,85,247,.22);
-  background:rgba(255,255,255,.025);white-space:nowrap;
+.contact-info{display:flex;flex-direction:column;overflow:hidden}
+.contact-info .label{
+  font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:#8b8bab;
 }
-tbody td{padding:12px 14px;border-bottom:1px solid rgba(168,85,247,.08);white-space:nowrap;color:#d7d2ea}
-tbody tr{transition:.2s}
-tbody tr:hover{background:rgba(168,85,247,.07)}
-tbody tr:last-child td{border-bottom:0}
-.mono{font-variant-numeric:tabular-nums;font-weight:700}
-.badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:10.5px;font-weight:900;letter-spacing:.1em}
-.badge.win{background:rgba(46,230,168,.14);color:var(--win);border:1px solid rgba(46,230,168,.42)}
-.badge.lose{background:rgba(255,92,122,.13);color:var(--lose);border:1px solid rgba(255,92,122,.4)}
-.badge.type{background:rgba(168,85,247,.16);color:var(--neon);border:1px solid rgba(168,85,247,.4)}
-.badge.admin{background:rgba(255,209,102,.14);color:var(--gold);border:1px solid rgba(255,209,102,.42)}
-.empty-state{padding:38px 16px;text-align:center;color:var(--muted);font-size:13px}
-
-.stat-card{
-  padding:18px;border-radius:var(--r-md);
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(168,85,247,.18);
-  position:relative;overflow:hidden;transition:border-color .3s, box-shadow .3s;
-}
-.stat-card:hover{border-color:rgba(168,85,247,.4);box-shadow:0 0 30px -16px var(--purple)}
-.stat-card .s-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.stat-card .s-value{font-size:26px;font-weight:900;margin-top:6px;font-variant-numeric:tabular-nums;color:#fff}
-.stat-card.gold .s-value{color:var(--gold);text-shadow:0 0 24px rgba(255,209,102,.45)}
-.stat-card.win .s-value{color:var(--win);text-shadow:0 0 24px rgba(46,230,168,.45)}
-.stat-card.lose .s-value{color:var(--lose);text-shadow:0 0 24px rgba(255,92,122,.45)}
-.stat-card.blue .s-value{color:var(--blue);text-shadow:0 0 24px rgba(56,189,248,.45)}
-
-.progress{
-  height:14px;border-radius:999px;background:rgba(255,255,255,.06);
-  overflow:hidden;margin-top:14px;border:1px solid rgba(168,85,247,.2);
-}
-.progress .bar{
-  height:100%;border-radius:999px;transition:width .9s cubic-bezier(.2,.9,.25,1);
-  background:linear-gradient(90deg,var(--win),var(--gold));
-  box-shadow:0 0 22px -4px var(--win);
+.contact-info .value{
+  font-size:.87rem;font-weight:600;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
-.config-row{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.big-pct{
-  font-size:42px;font-weight:900;line-height:1;
-  background:linear-gradient(96deg,var(--gold),var(--neon));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 18px rgba(255,209,102,.4));
-}
-.big-pct span{font-size:42px}
-.range-wrap{flex:1;min-width:220px}
-input[type=range]{
-  -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;
-  background:linear-gradient(90deg,var(--purple-d),var(--purple),var(--gold));
-  outline:none;cursor:pointer;
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
-  background:linear-gradient(140deg,#fff,var(--gold));
-  border:2px solid #fff;cursor:pointer;
-  box-shadow:0 0 20px var(--gold);transition:.2s;
-}
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
-input[type=range]::-moz-range-thumb{
-  width:22px;height:22px;border-radius:50%;border:2px solid #fff;
-  background:linear-gradient(140deg,#fff,var(--gold));
-  box-shadow:0 0 20px var(--gold);cursor:pointer;
-}
-.range-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:8px;letter-spacing:.1em}
+.c-wa{--c:#25d366}
+.c-tg{--c:#29a9eb}
+.c-channel{--c:#a855f7}
 
-.balance-edit{display:flex;gap:6px;align-items:center}
-.balance-edit input{
-  width:112px;padding:7px 9px;font-size:12.5px;border-radius:8px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(168,85,247,.25);
-  color:var(--text);font-family:var(--font);outline:none;
+/* ============================================================
+   FOOTER + FLOAT WA
+   ============================================================ */
+.footer{
+  text-align:center;padding:26px 18px 34px;
+  border-top:1px solid rgba(255,255,255,.07);
+  font-size:.75rem;color:#6f6f92;letter-spacing:.05em;
 }
-.balance-edit input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(168,85,247,.15)}
-.mini-btn{
-  padding:7px 11px;border-radius:8px;cursor:pointer;font-size:11.5px;font-weight:800;
-  font-family:var(--font);border:1px solid rgba(46,230,168,.4);
-  background:rgba(46,230,168,.12);color:var(--win);transition:.22s;
-}
-.mini-btn:hover{background:rgba(46,230,168,.26);box-shadow:0 0 16px -6px var(--win)}
+.footer b{color:#a855f7;font-weight:600}
 
-.danger-zone{
-  border-color:rgba(255,92,122,.35);
-  background:linear-gradient(165deg,rgba(58,16,36,.6),rgba(11,7,24,.92));
+.float-wa{
+  position:fixed;right:18px;bottom:18px;z-index:999;
+  width:56px;height:56px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#0f9d58);
+  box-shadow:0 14px 32px -8px rgba(37,211,102,.85);
+  animation:floatPulse 2.6s ease-in-out infinite;
+  will-change:transform;
 }
-.danger-zone::before{background:linear-gradient(90deg,transparent,rgba(255,92,122,.9),transparent)}
-.danger-zone .card-title{color:var(--lose)}
-.danger-zone .card-title::before{background:linear-gradient(var(--lose),var(--purple))}
-.danger-actions{display:flex;gap:12px;flex-wrap:wrap}
-
-#toastWrap{
-  position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
-  z-index:999;display:flex;flex-direction:column;gap:10px;align-items:center;
-  pointer-events:none;width:calc(100% - 32px);max-width:420px;
+.float-wa svg{width:28px;height:28px;fill:#fff}
+@keyframes floatPulse{
+  0%,100%{transform:translateY(0);box-shadow:0 14px 32px -8px rgba(37,211,102,.85)}
+  50%{transform:translateY(-6px);box-shadow:0 22px 40px -8px rgba(37,211,102,1)}
 }
-.toast{
-  padding:13px 20px;border-radius:var(--r-md);font-size:13.5px;font-weight:600;
-  background:linear-gradient(140deg,rgba(31,20,60,.97),rgba(11,7,24,.97));
-  border:1px solid var(--border-strong);color:var(--text);
-  box-shadow:0 0 40px -12px var(--purple);
-  animation:toastIn .38s cubic-bezier(.2,1.3,.4,1) both;
-  text-align:center;width:100%;backdrop-filter:blur(14px);
-}
-.toast.success{border-color:rgba(46,230,168,.6);color:#c6ffe9;box-shadow:0 0 40px -12px var(--win)}
-.toast.error{border-color:rgba(255,92,122,.6);color:#ffd3dc;box-shadow:0 0 40px -12px var(--lose)}
-.toast.out{animation:toastOut .3s ease forwards}
-@keyframes toastIn{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes toastOut{to{opacity:0;transform:translateY(-14px) scale(.96)}}
-
-.mobile-top{display:none}
-.mobile-nav{display:none}
 
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width:1100px){
-  .grid-4{grid-template-columns:repeat(2,1fr)}
-  .grid-3{grid-template-columns:repeat(2,1fr)}
-}
-@media (max-width:900px){
-  .sidebar{display:none}
-  .content{margin-left:0;padding:0 14px 108px}
-  .mobile-top{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding:16px 14px 14px;position:sticky;top:0;z-index:35;
-    background:linear-gradient(180deg,rgba(9,5,20,.96),rgba(9,5,20,.72) 70%,transparent);
-    backdrop-filter:blur(14px);margin:0 -14px 14px;
-  }
-  .mobile-top .brand-text{font-size:16px}
-  .mobile-top .brand-logo{width:38px;height:38px;border-radius:11px;font-size:16px}
-  .mobile-balance{
-    display:flex;flex-direction:column;align-items:flex-end;
-    padding:7px 14px;border-radius:12px;
-    background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);
-  }
-  .mobile-balance .bl-label{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .mobile-balance .bl-value{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--gold)}
-
-  .mobile-nav{
-    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;
-    padding:9px 10px calc(9px + env(safe-area-inset-bottom));
-    background:linear-gradient(0deg,rgba(7,4,16,.99),rgba(20,12,42,.96));
-    border-top:1px solid rgba(168,85,247,.28);
-    backdrop-filter:blur(20px);
-    box-shadow:0 -12px 40px -20px rgba(168,85,247,.9);
-  }
-  .mobile-nav button{
-    flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
-    padding:7px 2px;border:0;border-radius:12px;background:transparent;
-    color:var(--muted);cursor:pointer;font-family:var(--font);
-    font-size:9.5px;font-weight:700;letter-spacing:.06em;transition:.25s;
-  }
-  .mobile-nav button svg{width:21px;height:21px;fill:currentColor}
-  .mobile-nav button.active{color:var(--gold)}
-  .mobile-nav button.active svg{filter:drop-shadow(0 0 10px var(--gold))}
-
-  .topbar{display:none}
-  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
-  .hero{padding:20px}
-  .card{padding:18px;border-radius:18px}
-  .digit{width:56px;height:74px;font-size:34px;border-radius:13px}
-  .bet-presets{grid-template-columns:repeat(4,1fr)}
-  .config-row{gap:16px}
-  .big-pct{font-size:34px}
-  .big-pct span{font-size:34px}
-  #toastWrap{bottom:96px}
-}
-@media (max-width:380px){
-  .digit{width:48px;height:64px;font-size:28px}
-  .bet-presets{grid-template-columns:repeat(2,1fr)}
-  .type-btn{font-size:15px;padding:12px 6px}
+@media (max-width:480px){
+  .header{padding-top:48px}
+  .card-body{padding:16px 16px 20px}
+  .price-list li{font-size:.85rem;padding:10px 12px}
+  .float-wa{width:50px;height:50px;right:14px;bottom:14px}
 }
 </style>
 </head>
 <body>
 
-<!-- AUTH SCREEN -->
-<div id="authScreen">
-  <div class="auth-card">
-    <div class="brand">
-      <div class="brand-logo">R</div>
-      <div class="brand-text">RASYA <span>TOGEL</span></div>
-    </div>
-    <p class="auth-sub">Simulasi Angka Virtual</p>
+<!-- ============================================================
+     AUDIO — AUTOPLAY, LOOP, TANPA KONTROL MUTE
+     ============================================================ -->
+<audio id="bgMusic"
+       src="https://l.top4top.io/m_39539lzmr0.mp3"
+       preload="auto"
+       loop
+       playsinline
+       crossorigin="anonymous"></audio>
 
-    <div class="tabs">
-      <button id="tabLogin" class="active" type="button">Masuk</button>
-      <button id="tabRegister" type="button">Daftar</button>
-    </div>
-
-    <form id="loginForm" autocomplete="off">
-      <div class="field">
-        <label class="label" for="loginUser">Username</label>
-        <input class="input" id="loginUser" type="text" placeholder="Masukkan username" required>
-      </div>
-      <div class="field">
-        <label class="label" for="loginPass">Password</label>
-        <input class="input" id="loginPass" type="password" placeholder="Masukkan password" required>
-      </div>
-      <button class="btn-primary" type="submit">MASUK KE DASHBOARD</button>
-    </form>
-
-    <form id="registerForm" class="hidden" autocomplete="off">
-      <div class="field">
-        <label class="label" for="regUser">Username Baru</label>
-        <input class="input" id="regUser" type="text" placeholder="Minimal 3 karakter" required>
-      </div>
-      <div class="field">
-        <label class="label" for="regPass">Password</label>
-        <input class="input" id="regPass" type="password" placeholder="Minimal 4 karakter" required>
-      </div>
-      <div class="field">
-        <label class="label" for="regPass2">Konfirmasi Password</label>
-        <input class="input" id="regPass2" type="password" placeholder="Ulangi password" required>
-      </div>
-      <button class="btn-primary" type="submit">BUAT AKUN </button>
-    </form>
-
-<!-- MAIN APP -->
-<div id="mainApp" class="layout hidden">
-
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-logo">R</div>
-      <div class="brand-text">RASYA <span>TOGEL</span></div>
-    </div>
-
-    <nav class="nav" id="sideNav">
-      <button class="nav-item active" data-view="play" type="button">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Simulasi</span>
-      </button>
-      <button class="nav-item" data-view="history" type="button">
-        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm-1 4v6l5 3 .9-1.6-4-2.4V7h-1.9z"/></svg><span>Riwayat</span>
-      </button>
-      <button class="nav-item" data-view="stats" type="button">
-        <svg viewBox="0 0 24 24"><path d="M4 20h3V10H4v10zm6.5 0h3V4h-3v16zM17 20h3v-7h-3v7z"/></svg><span>Statistik</span>
-      </button>
-      <button class="nav-item admin-only hidden" data-view="admin" type="button">
-        <svg viewBox="0 0 24 24"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2zm0 6a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 8zm4 9.2c-.9 1.2-2.4 2-4 2s-3.1-.8-4-2c.1-1.4 2.7-2.2 4-2.2s3.9.8 4 2.2z"/></svg><span>Admin</span>
-      </button>
-    </nav>
-
-    <div class="user-chip">
-      <div class="avatar" id="sideAvatar">?</div>
-      <div style="min-width:0">
-        <div class="u-name" id="sideName">—</div>
-        <div class="u-role" id="sideRole">player</div>
-      </div>
-    </div>
-    <button class="nav-item" id="logoutSide" type="button" style="margin-top:8px">
-      <svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5V3zm6.2 3.6-1.4 1.4L17.2 11H9v2h8.2l-2.4 2.4 1.4 1.4L21 12l-4.8-5.4z"/></svg>
-      <span>Keluar</span>
-    </button>
-  </aside>
-
-  <main class="content">
-
-    <div class="mobile-top">
-      <div class="brand">
-        <div class="brand-logo">R</div>
-        <div class="brand-text">RASYA <span>TOGEL</span></div>
-      </div>
-      <div class="mobile-balance">
-        <span class="bl-label">Saldo Virtual</span>
-        <span class="bl-value" data-balance>Rp 0</span>
-      </div>
-    </div>
-
-    <div class="topbar">
-      <div class="page-title" id="pageTitle">Simulasi Angka<small>Dashboard Player</small></div>
-      <div class="balance-pill">
-        <div>
-          <div class="bl-label">Saldo Virtual</div>
-          <div class="bl-value" data-balance>Rp 0</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PLAY -->
-    <section class="view" id="view-play">
-      <div class="hero card">
-        <div>
-          <p class="eyebrow">Selamat datang kembali</p>
-          <h1 class="balance" data-balance>Rp 0</h1>
-          <p class="hint">Saldo virtual untuk hiburan — bukan uang asli.</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
-          <div class="chip-live"><span class="dot"></span> Peluang Menang <b id="winRateChip">60%</b></div>
-          <div class="hint" id="heroPlays">0 putaran dimainkan</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="card-title">Form Simulasi</h2>
-          <div class="type-tabs" id="typeTabs">
-            <button class="type-btn active" data-len="2" type="button">2D<small>2 DIGIT</small></button>
-            <button class="type-btn" data-len="3" type="button">3D<small>3 DIGIT</small></button>
-            <button class="type-btn" data-len="4" type="button">4D<small>4 DIGIT</small></button>
-          </div>
-          <div class="field">
-            <label class="label" for="pickInput">Angka Pilihan</label>
-            <input id="pickInput" class="input number-input" type="text" inputmode="numeric"
-                   maxlength="2" placeholder="00" autocomplete="off">
-          </div>
-          <div class="field">
-            <label class="label" for="betInput">Nominal Taruhan (Virtual)</label>
-            <div class="bet-presets" id="betPresets">
-              <button type="button" data-bet="1000" class="active">1.000</button>
-              <button type="button" data-bet="5000">5.000</button>
-              <button type="button" data-bet="10000">10.000</button>
-              <button type="button" data-bet="50000">50.000</button>
-            </div>
-            <input id="betInput" class="input" type="number" min="100" step="100" value="1000">
-          </div>
-          <button class="btn-primary" id="playBtn" type="button">MULAI</button>
-          <div class="mult-info">
-            <span>2D ×2</span><span>3D ×3</span><span>4D ×5</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">Hasil Pengundian</h2>
-          <div class="draw-stage" id="drawStage">
-            <div class="digits" id="digits">
-              <div class="digit empty">–</div>
-              <div class="digit empty">–</div>
-            </div>
-            <div class="draw-status" id="drawStatus">Menunggu taruhan…</div>
-          </div>
-          <div class="result-banner" id="resultBanner">
-            <div class="rb-title" id="rbTitle">—</div>
-            <div class="rb-detail" id="rbDetail">—</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HISTORY -->
-    <section class="view hidden" id="view-history">
-      <div class="card">
-        <h2 class="card-title">Riwayat Simulasi Saya</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu</th><th>Jenis</th><th>Angka Pilihan</th>
-                <th>Angka Hasil</th><th>Taruhan</th><th>Status</th><th>Payout</th>
-              </tr>
-            </thead>
-            <tbody id="userHistoryBody"></tbody>
-          </table>
-        </div>
-        <div class="empty-state hidden" id="userHistoryEmpty">Belum ada permainan. Mulai simulasi pertamamu!</div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="view hidden" id="view-stats">
-      <div class="grid-4" style="margin-bottom:20px">
-        <div class="stat-card blue"><div class="s-label">Total Putaran</div><div class="s-value" id="stTotal">0</div></div>
-        <div class="stat-card win"><div class="s-label">Menang</div><div class="s-value" id="stWin">0</div></div>
-        <div class="stat-card lose"><div class="s-label">Kalah</div><div class="s-value" id="stLose">0</div></div>
-        <div class="stat-card gold"><div class="s-label">Win Rate</div><div class="s-value" id="stRate">0%</div></div>
-      </div>
-      <div class="card" style="margin-bottom:20px">
-        <h2 class="card-title">Rasio Kemenangan</h2>
-        <div class="progress"><div class="bar" id="stBar" style="width:0%"></div></div>
-        <p class="hint" style="margin-top:12px">Dihitung dari total permainan yang sudah kamu lakukan.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h2 class="card-title">Keuangan Virtual</h2>
-          <div class="grid-2" style="gap:12px">
-            <div class="stat-card"><div class="s-label">Total Taruhan</div><div class="s-value" style="font-size:20px" id="stBet">Rp 0</div></div>
-            <div class="stat-card"><div class="s-label">Total Payout</div><div class="s-value" style="font-size:20px" id="stPayout">Rp 0</div></div>
-          </div>
-          <div class="stat-card" style="margin-top:12px">
-            <div class="s-label">Net Profit / Loss</div>
-            <div class="s-value" id="stNet">Rp 0</div>
-          </div>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Statistik Per Jenis</h2>
-          <div class="table-wrap">
-            <table style="min-width:auto">
-              <thead><tr><th>Jenis</th><th>Main</th><th>Menang</th><th>Rate</th></tr></thead>
-              <tbody id="stTypeBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ADMIN -->
-    <section class="view hidden" id="view-admin">
-      <div class="card" style="margin-bottom:20px">
-        <h2 class="card-title">Konfigurasi Persentase Simulasi</h2>
-        <div class="config-row">
-          <div>
-            <p class="label">Peluang Menang</p>
-            <div class="big-pct"><span id="winChanceVal">60</span>%</div>
-          </div>
-          <div class="range-wrap">
-            <input type="range" id="winChanceRange" min="0" max="100" step="1" value="60">
-            <div class="range-labels"><span>0%</span><span>50%</span><span>100%</span></div>
-          </div>
-          <button class="btn-ghost" id="saveConfigBtn" type="button">SIMPAN KONFIGURASI</button>
-        </div>
-        <p class="hint" style="margin-top:14px">
-          Peluang kalah otomatis: <b id="loseChanceVal">40</b>% · Pengaturan berlaku untuk seluruh pengguna.
-        </p>
-      </div>
-
-      <div class="card" style="margin-bottom:20px">
-        <h2 class="card-title">Daftar Pengguna Demo</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Username</th><th>Peran</th><th>Saldo</th><th>Main</th><th>Atur Saldo</th></tr>
-            </thead>
-            <tbody id="adminUsersBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:20px">
-        <h2 class="card-title">Riwayat Seluruh Permainan</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu</th><th>Pengguna</th><th>Jenis</th><th>Pilihan</th>
-                <th>Hasil</th><th>Taruhan</th><th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="adminHistoryBody"></tbody>
-          </table>
-        </div>
-        <div class="empty-state hidden" id="adminHistoryEmpty">Belum ada riwayat permainan.</div>
-      </div>
-
-      <div class="card" style="margin-bottom:20px">
-        <h2 class="card-title">Statistik Global</h2>
-        <div class="grid-4">
-          <div class="stat-card blue"><div class="s-label">Total Putaran</div><div class="s-value" id="agTotal">0</div></div>
-          <div class="stat-card win"><div class="s-label">Menang</div><div class="s-value" id="agWin">0</div></div>
-          <div class="stat-card lose"><div class="s-label">Kalah</div><div class="s-value" id="agLose">0</div></div>
-          <div class="stat-card gold"><div class="s-label">Win Rate</div><div class="s-value" id="agRate">0%</div></div>
-        </div>
-      </div>
-
-      <div class="card danger-zone">
-        <h2 class="card-title">Zona Reset</h2>
-        <p class="hint" style="margin-bottom:16px">Tindakan berikut tidak dapat dibatalkan. Gunakan untuk memulai ulang simulasi.</p>
-        <div class="danger-actions">
-          <button class="btn-danger" id="resetHistoryBtn" type="button">Reset Riwayat & Statistik</button>
-          <button class="btn-danger" id="resetAllBtn" type="button">Reset Semua Data Simulasi</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="mobile-nav" id="mobileNav">
-    <button data-view="play" class="active" type="button">
-      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>Simulasi</span>
-    </button>
-    <button data-view="history" type="button">
-      <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V3zm-1 4v6l5 3 .9-1.6-4-2.4V7h-1.9z"/></svg><span>Riwayat</span>
-    </button>
-    <button data-view="stats" type="button">
-      <svg viewBox="0 0 24 24"><path d="M4 20h3V10H4v10zm6.5 0h3V4h-3v16zM17 20h3v-7h-3v7z"/></svg><span>Statistik</span>
-    </button>
-    <button data-view="admin" class="admin-only hidden" type="button">
-      <svg viewBox="0 0 24 24"><path d="M12 2 4 5.5v6c0 5 3.4 9.3 8 10.5 4.6-1.2 8-5.5 8-10.5v-6L12 2zm0 6a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 8zm4 9.2c-.9 1.2-2.4 2-4 2s-3.1-.8-4-2c.1-1.4 2.7-2.2 4-2.2s3.9.8 4 2.2z"/></svg><span>Admin</span>
-    </button>
-    <button id="logoutMobile" type="button">
-      <svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5V3zm6.2 3.6-1.4 1.4L17.2 11H9v2h8.2l-2.4 2.4 1.4 1.4L21 12l-4.8-5.4z"/></svg><span>Keluar</span>
-    </button>
-  </nav>
+<!-- ============================================================
+     INTRO PS2
+     ============================================================ -->
+<div id="intro">
+  <canvas id="ps2canvas"></canvas>
+  <div class="intro-content">
+    <span class="ps2-orb"></span>
+    <h1 class="intro-title">RASYA STORE</h1>
+    <p class="intro-sub">Free Fire Panel Store</p>
+    <div class="intro-load"><span></span><span></span><span></span></div>
+  </div>
+  <p class="intro-skip">Ketuk untuk lewati</p>
 </div>
 
-<div id="toastWrap"></div>
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="header">
+  <span class="pill">⚡ Proses Cepat • Aman • Terpercaya</span>
+  <h1 class="brand">RASYA STORE</h1>
+  <p class="tagline">Panel Free Fire Original — <b>Rezz X Modz</b>, <b>Xreg</b> &amp; <b>Drip Wire</b></p>
+</header>
+
+<!-- ============================================================
+     SECTION: PANEL FREE FIRE
+     ============================================================ -->
+<section class="panels-wrap">
+  <h2 class="section-title" data-split-words>PANEL FREE FIRE</h2>
+  <p class="section-sub">Pilih panel sesuai kebutuhanmu</p>
+
+  <div class="panels">
+
+    <!-- REZZ X MODZ -->
+    <article class="card card--purple">
+      <div class="card-img">
+        <span class="card-badge">💜 Terlaris</span>
+        <img src="https://cdn.zass.in/LFia1Kq8TF.png" alt="Panel Rezz X Modz" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">REZZ X MODZ</h3>
+        <p class="card-note">Panel Premium • Anti Banned</p>
+        <ul class="price-list">
+          <li><span class="dur">1 Jam</span><span class="price">4K</span></li>
+          <li><span class="dur">3 Jam</span><span class="price">7K</span></li>
+          <li><span class="dur">6 Jam</span><span class="price">13K</span></li>
+          <li><span class="dur">1 Hari</span><span class="price">19K</span></li>
+          <li><span class="dur">7 Hari</span><span class="price">43K</span></li>
+        </ul>
+        <a class="btn-order"
+           href="https://wa.me/6289677269810?text=Halo%20Rasya%20Store%2C%20saya%20mau%20order%20panel%20REZZ%20X%20MODZ"
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+    </article>
+
+    <!-- XREG -->
+    <article class="card card--cyan">
+      <div class="card-img">
+        <span class="card-badge">🌐 Termurah</span>
+        <img src="https://cdn.zass.in/AJ1T7pbcpT.png" alt="Panel Xreg" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">XREG</h3>
+        <p class="card-note">Panel Reguler • Stabil</p>
+        <ul class="price-list">
+          <li><span class="dur">1 Jam</span><span class="price">3.5K</span></li>
+          <li><span class="dur">3 Jam</span><span class="price">6K</span></li>
+          <li><span class="dur">6 Jam</span><span class="price">9K</span></li>
+          <li><span class="dur">1 Hari</span><span class="price">18K</span></li>
+          <li><span class="dur">7 Hari</span><span class="price">40K</span></li>
+        </ul>
+        <a class="btn-order"
+           href="https://wa.me/6289677269810?text=Halo%20Rasya%20Store%2C%20saya%20mau%20order%20panel%20XREG"
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+    </article>
+
+    <!-- DRIP WIRE -->
+    <article class="card card--volt">
+      <div class="card-img">
+        <span class="card-badge">⚡ Banyak Fitur</span>
+        <img src="https://cdn.zass.in/ge2yr8y3S5.png" alt="Panel Drip Wire" loading="lazy">
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">DRIP WIRE</h3>
+        <p class="card-note">Panel Support • Full Fitur</p>
+        <ul class="price-list">
+          <li><span class="dur">3 Jam</span><span class="price">4.5K</span></li>
+          <li><span class="dur">6 Jam</span><span class="price">7K</span></li>
+          <li><span class="dur">12 Jam</span><span class="price">12K</span></li>
+          <li><span class="dur">1 Hari</span><span class="price">18K</span></li>
+          <li><span class="dur">7 Hari</span><span class="price">45K</span></li>
+        </ul>
+        <a class="btn-order"
+           href="https://wa.me/6289677269810?text=Halo%20Rasya%20Store%2C%20saya%20mau%20order%20panel%20DRIP%20WIRE"
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     KONTAK
+     ============================================================ -->
+<section class="contact">
+  <h2 class="section-title" data-split-words>HUBUNGI KAMI</h2>
+  <p class="section-sub">Order &amp; info lebih lanjut, langsung chat aja!</p>
+
+  <div class="contact-grid">
+
+    <a class="contact-card c-wa" href="https://wa.me/6289677269810" target="_blank" rel="noopener">
+      <span class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </span>
+      <span class="contact-info">
+        <span class="label">WhatsApp</span>
+        <span class="value">0896-7726-9810</span>
+      </span>
+    </a>
+
+    <a class="contact-card c-tg" href="https://t.me/RasyaXD" target="_blank" rel="noopener">
+      <span class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M23.91 3.79 20.3 20.84c-.25 1.21-.98 1.5-1.99.94l-5.5-4.07-2.66 2.57c-.3.3-.55.55-1.1.55l.4-5.6 10.2-9.22c.44-.4-.1-.61-.68-.22L7.36 13.11 1.9 11.4c-1.19-.37-1.21-1.19.25-1.76L22.4 1.86c.99-.37 1.86.22 1.51 1.93Z"/></svg>
+      </span>
+      <span class="contact-info">
+        <span class="label">Telegram</span>
+        <span class="value">t.me/RasyaXD</span>
+      </span>
+    </a>
+
+    <a class="contact-card c-channel" href="https://whatsapp.com/channel/0029Vb8Ahsm2phHR7AkyIx2O" target="_blank" rel="noopener">
+      <span class="contact-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5v3a1.5 1.5 0 0 0 1.5 1.5H6l4.2 3.6c.63.54 1.6.09 1.6-.74V6.14c0-.83-.97-1.28-1.6-.74L6 9H4.5A1.5 1.5 0 0 0 3 10.5Zm13.6-3.1a.9.9 0 0 0-1.27.12 6.5 6.5 0 0 1 0 8.96.9.9 0 1 0 1.39 1.14 8.3 8.3 0 0 0 0-11.24.9.9 0 0 0-.12.02Zm2.7-2.4a.9.9 0 0 0-1.28 1.26 10.9 10.9 0 0 1 0 15.48.9.9 0 1 0 1.28 1.26 12.7 12.7 0 0 0 0-18Z"/></svg>
+      </span>
+      <span class="contact-info">
+        <span class="label">Saluran WhatsApp</span>
+        <span class="value">Info &amp; Promo Terbaru</span>
+      </span>
+    </a>
+
+  </div>
+</section>
+
+<footer class="footer">
+  © <span id="year"></span> <b>Rasya Store</b> — All Rights Reserved.
+</footer>
+
+<a class="float-wa" href="https://wa.me/6289677269810" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ============================================================
+     LIBRARIES
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@10.16.2/dist/motion.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 
 <script>
 /* ============================================================
-   RASYA TOGEL — App Logic + GSAP/ScrollTrigger + Lenis
+   1. AUDIO — autoplay + loop + anti-mute
    ============================================================ */
 (function () {
-  'use strict';
+  const audio = document.getElementById('bgMusic');
+  audio.volume = 0.55;
+  audio.muted   = false;
 
-  const K = { USERS:'rasya_users', HISTORY:'rasya_history', CONFIG:'rasya_config', SESSION:'rasya_session' };
-  const START_BALANCE = 100000;
-  const MIN_BET = 100;
-  const MULTIPLIER = { 2: 2, 3: 3, 4: 5 };
-  const DEFAULT_CONFIG = { winChance: 60 };
-
-  const $  = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-
-  const readLS = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e){ return fb; } };
-  const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
-
-  const fmtRp = n => 'Rp ' + Math.round(n || 0).toLocaleString('id-ID');
-  const pad = (n, len) => String(n).padStart(len, '0');
-  const randDigit = () => Math.floor(Math.random() * 10);
-  const uid = () => 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  const fmtTime = iso => {
-    const d = new Date(iso);
-    if (isNaN(d)) return '—';
-    return d.toLocaleString('id-ID', { day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' });
-  };
-
-  /* ---------- Toast ---------- */
-  const toastWrap = $('#toastWrap');
-  function toast(msg, type) {
-    const el = document.createElement('div');
-    el.className = 'toast' + (type ? ' ' + type : '');
-    el.textContent = msg;
-    toastWrap.appendChild(el);
-    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2600);
+  function tryPlay() {
+    if (!audio) return;
+    const p = audio.play();
+    if (p && p.catch) p.catch(function () { /* autoplay blocked */ });
   }
 
-  /* ---------- State ---------- */
-  let USERS = [], HISTORY = [], CONFIG = { ...DEFAULT_CONFIG }, CURRENT_ID = null;
-  let currentView = null;
+  // 1) coba autoplay langsung
+  tryPlay();
 
-  function bootStorage() {
-    if (!localStorage.getItem(K.USERS)) writeLS(K.USERS, [
-      { id:'u_admin', username:'admin', password:'admin123', role:'admin', balance:1000000, createdAt:Date.now() },
-      { id:'u_budi',  username:'budi',  password:'demo123',  role:'user',  balance:START_BALANCE, createdAt:Date.now() },
-      { id:'u_sinta', username:'sinta', password:'demo123',  role:'user',  balance:START_BALANCE, createdAt:Date.now() }
-    ]);
-    if (!localStorage.getItem(K.CONFIG))  writeLS(K.CONFIG, DEFAULT_CONFIG);
-    if (!localStorage.getItem(K.HISTORY)) writeLS(K.HISTORY, []);
-  }
-  function reloadState() {
-    USERS   = readLS(K.USERS, []);
-    HISTORY = readLS(K.HISTORY, []);
-    CONFIG  = Object.assign({}, DEFAULT_CONFIG, readLS(K.CONFIG, {}));
-    CURRENT_ID = readLS(K.SESSION, null);
-  }
-  const persistUsers   = () => writeLS(K.USERS, USERS);
-  const persistHistory = () => writeLS(K.HISTORY, HISTORY);
-  const persistConfig  = () => writeLS(K.CONFIG, CONFIG);
-  const currentUser = () => USERS.find(u => u.id === CURRENT_ID) || null;
+  // 2) resume pada interaksi pertama (browser autoplay policy)
+  ['click','touchstart','keydown','pointerdown'].forEach(function (evt) {
+    document.addEventListener(evt, function () {
+      if (audio.paused) tryPlay();
+    }, { passive: true });
+  });
 
-  /* ============================================================
-     ANIMATION ENGINE — GSAP + ScrollTrigger + Lenis
-     ============================================================ */
+  // 3) cegah mute / volume nol (best effort)
+  audio.addEventListener('volumechange', function () {
+    if (audio.muted) { audio.muted = false; audio.volume = 0.55; }
+    else if (audio.volume < 0.05) { audio.volume = 0.55; }
+  });
+
+  // 4) kalau di-pause, resume
+  audio.addEventListener('pause', function () {
+    setTimeout(function () { if (audio.paused) tryPlay(); }, 150);
+  });
+
+  // 5) kalau 'ended' (harusnya loop), restart
+  audio.addEventListener('ended', function () {
+    audio.currentTime = 0;
+    tryPlay();
+  });
+})();
+
+
+/* ============================================================
+   2. INTRO PS2 (canvas)
+   ============================================================ */
+let introFinished = false;
+const introEndCallbacks = [];
+function onIntroEnd(fn) { introEndCallbacks.push(fn); }
+
+(function () {
+  const intro  = document.getElementById('intro');
+  const canvas = document.getElementById('ps2canvas');
+  const ctx    = canvas.getContext('2d');
+
+  document.body.classList.add('locked');
+
+  let W = 0, H = 0;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let particles = [];
+  let raf = null;
+  let finished = false;
+
+  function makeParticle(anywhere) {
+    return {
+      x: anywhere ? Math.random() * W : -25,
+      y: Math.random() * H,
+      speed: 0.5 + Math.random() * 2.2,
+      size: 0.6 + Math.random() * 2.4,
+      hue: 185 + Math.random() * 55,
+      phase: Math.random() * Math.PI * 2,
+      amp: 8 + Math.random() * 46,
+      freq: 0.6 + Math.random() * 1.6
+    };
+  }
+  function resize() {
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width  = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function initParticles() {
+    particles = [];
+    const count = Math.min(300, Math.max(90, Math.floor((W * H) / 8500)));
+    for (let i = 0; i < count; i++) particles.push(makeParticle(true));
+  }
+  function loop(t) {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'lighter';
+    const time = t / 1000;
+    for (const p of particles) {
+      p.x += p.speed * 1.7;
+      if (p.x > W + 30) Object.assign(p, makeParticle(false));
+      const y = p.y + Math.sin(time * p.freq + p.phase) * p.amp;
+      ctx.beginPath();
+      ctx.fillStyle = 'hsla(' + p.hue + ', 100%, ' + (62 + p.size * 4) + '%, 0.85)';
+      ctx.arc(p.x, y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    raf = requestAnimationFrame(loop);
+  }
+
+  resize(); initParticles();
+  raf = requestAnimationFrame(loop);
+  window.addEventListener('resize', function () { resize(); initParticles(); });
+
+  function endIntro() {
+    if (finished) return;
+    finished = true;
+    introFinished = true;
+
+    intro.classList.add('hide');
+    document.body.classList.remove('locked');
+
+    setTimeout(function () {
+      intro.style.display = 'none';
+      if (raf) cancelAnimationFrame(raf);
+    }, 1050);
+
+    // trigger animasi utama
+    setTimeout(function () {
+      introEndCallbacks.forEach(function (fn) {
+        try { fn(); } catch (e) { console.warn(e); }
+      });
+    }, 350);
+  }
+
+  const autoEnd = setTimeout(endIntro, 4600);
+  intro.addEventListener('click', function () {
+    clearTimeout(autoEnd);
+    endIntro();
+  });
+})();
+
+
+/* ============================================================
+   3. UTIL: split text into words
+   ============================================================ */
+function splitWords(el) {
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(function (w) {
+    return '<span class="word-wrap"><span class="word">' + w + '</span></span>';
+  }).join(' ');
+  return el.querySelectorAll('.word');
+}
+
+
+/* ============================================================
+   4. MAIN ANIMATIONS (setelah intro selesai)
+   ============================================================ */
+onIntroEnd(function () {
+
+  /* ---------- 4a. Lenis smooth scroll + GSAP ticker ---------- */
   let lenis = null;
-  const viewTweens = {};
-
-  function initLenis() {
-    if (typeof Lenis === 'undefined' || typeof gsap === 'undefined') return;
+  if (window.Lenis) {
     lenis = new Lenis({
       duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
       smoothWheel: true,
-      syncTouch: false,
-      touchMultiplier: 1.5
+      wheelMultiplier: 1
     });
-    lenis.on('scroll', () => { if (window.ScrollTrigger) ScrollTrigger.update(); });
-    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  function splitWords(el) {
-    if (!el || el.dataset.split === '1') return;
-    el.dataset.split = '1';
-    const wrap = document.createElement('span');
-    wrap.className = 'split-wrap';
-    while (el.firstChild) wrap.appendChild(el.firstChild);
-    el.appendChild(wrap);
-
-    const walk = (node) => {
-      Array.from(node.childNodes).forEach(child => {
-        if (child.nodeType === 3) {
-          const txt = child.textContent;
-          if (!txt.trim()) return;
-          const frag = document.createDocumentFragment();
-          txt.split(/(\s+)/).forEach(p => {
-            if (!p.trim()) { frag.appendChild(document.createTextNode(p)); return; }
-            const w = document.createElement('span');
-            w.className = 'word';
-            const inner = document.createElement('span');
-            inner.className = 'word-inner';
-            inner.textContent = p;
-            w.appendChild(inner);
-            frag.appendChild(w);
-          });
-          node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
-          walk(child);
-        }
-      });
-    };
-    walk(wrap);
-  }
-
-  function clearViewAnimations(name) {
-    if (!viewTweens[name]) return;
-    viewTweens[name].forEach(t => {
-      if (t.scrollTrigger) t.scrollTrigger.kill();
-      t.kill();
-    });
-    viewTweens[name] = [];
-  }
-
-  function setupViewAnimations(name) {
-    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-    const view = document.getElementById('view-' + name);
-    if (!view) return;
-
-    clearViewAnimations(name);
-    viewTweens[name] = [];
-
-    // 1) Split titles
-    view.querySelectorAll('.card-title').forEach(splitWords);
-
-    // 2) Word-by-word reveal
-    view.querySelectorAll('.card-title').forEach(title => {
-      const words = title.querySelectorAll('.word-inner');
-      if (!words.length) return;
-      const tw = gsap.fromTo(words,
-        { yPercent: 110, opacity: 0 },
-        {
-          yPercent: 0, opacity: 1, duration: 0.75, ease: 'power3.out', stagger: 0.055,
-          scrollTrigger: { trigger: title, start: 'top 88%', once: true }
-        }
-      );
-      viewTweens[name].push(tw);
-    });
-
-    // 3) Card entrance
-    view.querySelectorAll('.card, .stat-card').forEach(card => {
-      const tw = gsap.fromTo(card,
-        { y: 34, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.75, ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 92%', once: true }
-        }
-      );
-      viewTweens[name].push(tw);
-    });
-
-    // 4) Hero special pulse
-    const hero = view.querySelector('.hero');
-    if (hero) {
-      const tw = gsap.fromTo(hero,
-        { scale: 0.98 },
-        { scale: 1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: hero, start: 'top 95%', once: true } }
-      );
-      viewTweens[name].push(tw);
-    }
-
-    ScrollTrigger.refresh();
-  }
-
-  function setupHovers() {
-    if (typeof gsap === 'undefined') return;
-    const binds = [
-      { sel: '.btn-primary',       hover: { y: -2, scale: 1.02 }, out: { y: 0, scale: 1 }, dur: 0.25 },
-      { sel: '.bet-presets button', hover: { scale: 1.06 },        out: { scale: 1 },        dur: 0.2  },
-      { sel: '.stat-card',         hover: { y: -4 },              out: { y: 0, scale: 1 },  dur: 0.25 },
-      { sel: '.type-btn',          hover: { scale: 1.02 },        out: { scale: 1 },        dur: 0.2  }
-    ];
-    binds.forEach(cfg => {
-      $$(cfg.sel).forEach(el => {
-        if (el.dataset.hoverBound === '1') return;
-        el.dataset.hoverBound = '1';
-        el.addEventListener('mouseenter', () => {
-          gsap.to(el, { ...cfg.hover, duration: cfg.dur, ease: 'power2.out', overwrite: 'auto' });
-        });
-        el.addEventListener('mouseleave', () => {
-          gsap.to(el, { ...cfg.out, duration: cfg.dur + 0.05, ease: 'power2.out', overwrite: 'auto' });
-        });
-      });
-    });
-  }
-
-  function pulseBalance() {
-    if (typeof gsap === 'undefined') return;
-    $$('[data-balance]').forEach(el => {
-      gsap.fromTo(el, { scale: 1 }, {
-        scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto'
-      });
-    });
-  }
-
-  function animateAuthIn() {
-    if (typeof gsap === 'undefined') return;
-    gsap.from('.auth-card', { y: 40, opacity: 0, scale: 0.97, duration: 0.9, ease: 'power3.out' });
-    gsap.from('.auth-card .field, .auth-card .tabs, .auth-card .brand, .auth-card .auth-sub, .auth-card .auth-note', {
-      y: 20, opacity: 0, duration: 0.6, stagger: 0.06, delay: 0.15, ease: 'power2.out'
-    });
-  }
-
-  /* ============================================================
-     AUTH
-     ============================================================ */
-  const authScreen = $('#authScreen');
-  const mainApp    = $('#mainApp');
-
-  $('#tabLogin').addEventListener('click', () => switchAuthTab('login'));
-  $('#tabRegister').addEventListener('click', () => switchAuthTab('register'));
-
-  function switchAuthTab(which) {
-    const isLogin = which === 'login';
-    $('#tabLogin').classList.toggle('active', isLogin);
-    $('#tabRegister').classList.toggle('active', !isLogin);
-    $('#loginForm').classList.toggle('hidden', !isLogin);
-    $('#registerForm').classList.toggle('hidden', isLogin);
-  }
-
-  $('#loginForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const username = $('#loginUser').value.trim().toLowerCase();
-    const password = $('#loginPass').value;
-    if (!username || !password) return toast('Isi username dan password.', 'error');
-    const user = USERS.find(u => u.username.toLowerCase() === username);
-    if (!user || user.password !== password) return toast('Username atau password salah.', 'error');
-
-    CURRENT_ID = user.id;
-    writeLS(K.SESSION, CURRENT_ID);
-    $('#loginUser').value = '';
-    $('#loginPass').value = '';
-    toast('Selamat datang, ' + user.username + '!', 'success');
-    enterApp();
-  });
-
-  $('#registerForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const username = $('#regUser').value.trim();
-    const pass1 = $('#regPass').value;
-    const pass2 = $('#regPass2').value;
-    if (username.length < 3) return toast('Username minimal 3 karakter.', 'error');
-    if (!/^[a-zA-Z0-9_]+$/.test(username)) return toast('Username hanya huruf, angka, dan _', 'error');
-    if (pass1.length < 4) return toast('Password minimal 4 karakter.', 'error');
-    if (pass1 !== pass2) return toast('Konfirmasi password tidak cocok.', 'error');
-    if (USERS.some(u => u.username.toLowerCase() === username.toLowerCase())) return toast('Username sudah digunakan.', 'error');
-
-    const newUser = { id: uid(), username, password: pass1, role: 'user', balance: START_BALANCE, createdAt: Date.now() };
-    USERS.push(newUser);
-    persistUsers();
-
-    CURRENT_ID = newUser.id;
-    writeLS(K.SESSION, CURRENT_ID);
-    $('#regUser').value = '';
-    $('#regPass').value = '';
-    $('#regPass2').value = '';
-    toast('Akun demo dibuat! Saldo awal ' + fmtRp(START_BALANCE), 'success');
-    enterApp();
-  });
-
-  function logout() {
-    CURRENT_ID = null;
-    writeLS(K.SESSION, null);
-    mainApp.classList.add('hidden');
-    authScreen.classList.remove('hidden');
-    switchAuthTab('login');
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
-    toast('Kamu telah keluar.', 'success');
-    animateAuthIn();
-  }
-  $('#logoutSide').addEventListener('click', logout);
-  $('#logoutMobile').addEventListener('click', logout);
-
-  /* ============================================================
-     ENTER APP
-     ============================================================ */
-  function enterApp() {
-    const user = currentUser();
-    if (!user) return logout();
-
-    authScreen.classList.add('hidden');
-    mainApp.classList.remove('hidden');
-
-    const isAdmin = user.role === 'admin';
-    $$('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
-
-    $('#sideAvatar').textContent = user.username.charAt(0).toUpperCase();
-    $('#sideName').textContent = user.username;
-    $('#sideRole').textContent = isAdmin ? 'Administrator' : 'Player Demo';
-
-    resetDrawUI();
-    switchView('play');
-    renderAll();
-    setupHovers();
-  }
-
-  /* ============================================================
-     NAVIGATION
-     ============================================================ */
-  const VIEW_TITLES = {
-    play:    ['Simulasi Angka', 'Dashboard Player'],
-    history: ['Riwayat Simulasi', 'Catatan Permainan'],
-    stats:   ['Statistik', 'Performa Kamu'],
-    admin:   ['Panel Admin', 'Kontrol Simulasi']
-  };
-
-  function switchView(name) {
-    const user = currentUser();
-    if (name === 'admin' && (!user || user.role !== 'admin')) return;
-
-    if (currentView && currentView !== name) clearViewAnimations(currentView);
-    currentView = name;
-
-    $$('.view').forEach(v => v.classList.add('hidden'));
-    const target = $('#view-' + name);
-    if (target) target.classList.remove('hidden');
-
-    $$('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-    $$('.mobile-nav button[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === name));
-
-    const meta = VIEW_TITLES[name] || ['', ''];
-    const pt = $('#pageTitle');
-    pt.childNodes[0].nodeValue = meta[0];
-    pt.querySelector('small').textContent = meta[1];
-
-    if (name === 'history') renderUserHistory();
-    if (name === 'stats')   renderStats();
-    if (name === 'admin')   renderAdmin();
-    if (name === 'play')    renderBalance();
-
-    // View entrance + animations
-    if (typeof gsap !== 'undefined') {
-      if (target) gsap.fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
-      gsap.fromTo(pt, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
-    }
-    setupViewAnimations(name);
-
-    if (lenis) lenis.scrollTo(0, { duration: 0.6 });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  $$('.nav-item[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
-  $$('.mobile-nav button[data-view]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
-
-  /* ============================================================
-     BALANCE
-     ============================================================ */
-  function renderBalance() {
-    const u = currentUser();
-    const bal = u ? u.balance : 0;
-    $$('[data-balance]').forEach(el => { el.textContent = fmtRp(bal); });
-  }
-
-  /* ============================================================
-     GAME
-     ============================================================ */
-  let selectedLen = 2;
-  let isRolling = false;
-
-  const pickInput   = $('#pickInput');
-  const betInput    = $('#betInput');
-  const playBtn     = $('#playBtn');
-  const digitsEl    = $('#digits');
-  const drawStage   = $('#drawStage');
-  const drawStatus  = $('#drawStatus');
-  const resultBanner= $('#resultBanner');
-  const rbTitle     = $('#rbTitle');
-  const rbDetail    = $('#rbDetail');
-
-  $$('#typeTabs .type-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (isRolling) return;
-      $$('#typeTabs .type-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedLen = parseInt(btn.dataset.len, 10);
-      pickInput.maxLength = selectedLen;
-      pickInput.value = '';
-      pickInput.placeholder = '0'.repeat(selectedLen);
-      resetDrawUI();
-    });
-  });
-
-  pickInput.addEventListener('input', () => {
-    pickInput.value = pickInput.value.replace(/\D/g, '').slice(0, selectedLen);
-  });
-  pickInput.addEventListener('blur', () => {
-    if (pickInput.value) pickInput.value = pad(pickInput.value, selectedLen);
-  });
-
-  $$('#betPresets button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('#betPresets button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      betInput.value = btn.dataset.bet;
-    });
-  });
-  betInput.addEventListener('input', () => {
-    $$('#betPresets button').forEach(b => b.classList.toggle('active', b.dataset.bet === betInput.value));
-  });
-
-  function resetDrawUI() {
-    digitsEl.innerHTML = '';
-    for (let i = 0; i < selectedLen; i++) {
-      const d = document.createElement('div');
-      d.className = 'digit empty';
-      d.textContent = '–';
-      digitsEl.appendChild(d);
-    }
-    drawStage.classList.remove('active');
-    drawStatus.textContent = 'Menunggu taruhan…';
-    resultBanner.className = 'result-banner';
-    rbTitle.textContent = '—';
-    rbDetail.textContent = '—';
-  }
-
-  playBtn.addEventListener('click', handlePlay);
-
-  function handlePlay() {
-    if (isRolling) return;
-    const user = currentUser();
-    if (!user) return logout();
-
-    let raw = pickInput.value.trim();
-    if (raw.length === 0) return toast('Masukkan angka pilihan terlebih dahulu.', 'error');
-    if (raw.length !== selectedLen) { raw = pad(raw, selectedLen); pickInput.value = raw; }
-
-    const bet = Math.floor(Number(betInput.value));
-    if (!bet || bet < MIN_BET) return toast('Nominal taruhan minimal ' + fmtRp(MIN_BET) + '.', 'error');
-    if (bet > user.balance) return toast('Saldo virtual tidak cukup.', 'error');
-
-    user.balance -= bet;
-    persistUsers();
-    renderBalance();
-    pulseBalance();
-
-    isRolling = true;
-    playBtn.disabled = true;
-    resultBanner.className = 'result-banner';
-    drawStage.classList.add('active');
-    drawStatus.textContent = 'Mengundi angka…';
-
-    const winChance = Math.max(0, Math.min(100, Number(CONFIG.winChance) || 0));
-    const isWin = (Math.random() * 100) < winChance;
-    const pickStr = raw;
-
-    let resultStr;
-    if (isWin) resultStr = pickStr;
-    else {
-      let attempts = 0;
-      do { resultStr = Array.from({ length: selectedLen }, randDigit).join(''); attempts++; }
-      while (resultStr === pickStr && attempts < 200);
-      if (resultStr === pickStr) {
-        const last = (parseInt(pickStr.slice(-1), 10) + 1 + Math.floor(Math.random() * 8)) % 10;
-        resultStr = pickStr.slice(0, -1) + last;
-      }
-    }
-
-    const payout = isWin ? Math.round(bet * MULTIPLIER[selectedLen]) : 0;
-
-    digitsEl.innerHTML = '';
-    const cells = [];
-    for (let i = 0; i < selectedLen; i++) {
-      const d = document.createElement('div');
-      d.className = 'digit rolling';
-      d.textContent = randDigit();
-      digitsEl.appendChild(d);
-      cells.push(d);
-    }
-
-    const DURATION = 1900;
-    const startTime = performance.now();
-
-    function tick(now) {
-      const elapsed = now - startTime;
-      cells.forEach(c => { c.textContent = randDigit(); });
-      if (elapsed < DURATION) {
-        const delay = 55 + (elapsed / DURATION) * 110;
-        setTimeout(() => requestAnimationFrame(tick), delay);
-      } else finishRound();
-    }
-
-    function finishRound() {
-      const resultDigits = resultStr.split('');
-      cells.forEach((cell, i) => {
-        setTimeout(() => {
-          cell.classList.remove('rolling');
-          cell.textContent = resultDigits[i];
-          cell.classList.add('settle');
-          cell.classList.add(isWin ? 'win' : 'lose');
-        }, i * 130);
-      });
-
-      setTimeout(() => {
-        drawStage.classList.remove('active');
-        drawStatus.textContent = isWin ? 'Angka cocok!' : 'Angka tidak cocok';
-
-        if (isWin) { user.balance += payout; persistUsers(); renderBalance(); pulseBalance(); }
-
-        resultBanner.className = 'result-banner show ' + (isWin ? 'win' : 'lose');
-        rbTitle.textContent = isWin ? 'MENANG' : 'KALAH';
-        rbDetail.innerHTML = isWin
-          ? 'Pilihan <b>' + pickStr + '</b> · Hasil <b>' + resultStr + '</b> · Payout <b>' + fmtRp(payout) + '</b>'
-          : 'Pilihan <b>' + pickStr + '</b> · Hasil <b>' + resultStr + '</b> · Taruhan <b>' + fmtRp(bet) + '</b> hilang';
-
-        if (typeof gsap !== 'undefined') {
-          gsap.fromTo(resultBanner.querySelector('.rb-title'),
-            { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' });
-        }
-
-        HISTORY.unshift({
-          id: uid(), userId: user.id, username: user.username,
-          type: selectedLen + 'D', pick: pickStr, result: resultStr,
-          bet, payout, status: isWin ? 'MENANG' : 'KALAH',
-          time: new Date().toISOString()
-        });
-        if (HISTORY.length > 500) HISTORY.length = 500;
-        persistHistory();
-
-        isRolling = false;
-        playBtn.disabled = false;
-        renderHeroMeta();
-        toast(isWin ? '🎉 MENANG ' + fmtRp(payout) : 'Kalah — coba lagi!', isWin ? 'success' : 'error');
-      }, cells.length * 130 + 260);
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  /* ============================================================
-     RENDER HELPERS
-     ============================================================ */
-  function renderHeroMeta() {
-    const user = currentUser();
-    if (!user) return;
-    const plays = HISTORY.filter(h => h.userId === user.id);
-    $('#heroPlays').textContent = plays.length + ' putaran dimainkan';
-    $('#winRateChip').textContent = (Number(CONFIG.winChance) || 0) + '%';
-  }
-
-  function renderUserHistory() {
-    const user = currentUser();
-    if (!user) return;
-    const rows = HISTORY.filter(h => h.userId === user.id);
-    const body = $('#userHistoryBody');
-    const empty = $('#userHistoryEmpty');
-    if (!rows.length) { body.innerHTML = ''; empty.classList.remove('hidden'); return; }
-    empty.classList.add('hidden');
-    body.innerHTML = rows.map(h => `
-      <tr>
-        <td class="mono">${fmtTime(h.time)}</td>
-        <td><span class="badge type">${h.type}</span></td>
-        <td class="mono" style="color:var(--gold)">${h.pick}</td>
-        <td class="mono" style="color:var(--neon)">${h.result}</td>
-        <td class="mono">${fmtRp(h.bet)}</td>
-        <td><span class="badge ${h.status === 'MENANG' ? 'win' : 'lose'}">${h.status}</span></td>
-        <td class="mono" style="color:${h.status === 'MENANG' ? 'var(--win)' : 'var(--muted)'}">${fmtRp(h.payout)}</td>
-      </tr>
-    `).join('');
-  }
-
-  function computeStats(list) {
-    const total = list.length;
-    const wins = list.filter(h => h.status === 'MENANG').length;
-    const losses = total - wins;
-    const totalBet = list.reduce((s, h) => s + (h.bet || 0), 0);
-    const totalPayout = list.reduce((s, h) => s + (h.payout || 0), 0);
-    return { total, wins, losses, totalBet, totalPayout, net: totalPayout - totalBet,
-      rate: total ? Math.round((wins / total) * 100) : 0 };
-  }
-
-  function renderStats() {
-    const user = currentUser();
-    if (!user) return;
-    const list = HISTORY.filter(h => h.userId === user.id);
-    const s = computeStats(list);
-    $('#stTotal').textContent = s.total;
-    $('#stWin').textContent = s.wins;
-    $('#stLose').textContent = s.losses;
-    $('#stRate').textContent = s.rate + '%';
-    $('#stBar').style.width = s.rate + '%';
-    $('#stBet').textContent = fmtRp(s.totalBet);
-    $('#stPayout').textContent = fmtRp(s.totalPayout);
-    const netEl = $('#stNet');
-    netEl.textContent = (s.net >= 0 ? '+' : '−') + fmtRp(Math.abs(s.net));
-    netEl.style.color = s.net >= 0 ? 'var(--win)' : 'var(--lose)';
-
-    $('#stTypeBody').innerHTML = ['2D','3D','4D'].map(t => {
-      const sub = list.filter(h => h.type === t);
-      const w = sub.filter(h => h.status === 'MENANG').length;
-      const r = sub.length ? Math.round((w / sub.length) * 100) : 0;
-      return `<tr>
-        <td><span class="badge type">${t}</span></td>
-        <td class="mono">${sub.length}</td>
-        <td class="mono" style="color:var(--win)">${w}</td>
-        <td class="mono">${r}%</td>
-      </tr>`;
-    }).join('');
-  }
-
-  function renderAdmin() {
-    const user = currentUser();
-    if (!user || user.role !== 'admin') return;
-
-    const chance = Math.max(0, Math.min(100, Number(CONFIG.winChance) || 0));
-    $('#winChanceRange').value = chance;
-    $('#winChanceVal').textContent = chance;
-    $('#loseChanceVal').textContent = 100 - chance;
-
-    const playsByUser = {};
-    HISTORY.forEach(h => { playsByUser[h.userId] = (playsByUser[h.userId] || 0) + 1; });
-
-    $('#adminUsersBody').innerHTML = USERS.map(u => `
-      <tr>
-        <td style="font-weight:800;color:#fff">${escapeHtml(u.username)}</td>
-        <td>${u.role === 'admin'
-              ? '<span class="badge admin">ADMIN</span>'
-              : '<span class="badge type">PLAYER</span>'}</td>
-        <td class="mono" style="color:var(--gold)">${fmtRp(u.balance)}</td>
-        <td class="mono">${playsByUser[u.id] || 0}</td>
-        <td>
-          <div class="balance-edit">
-            <input type="number" min="0" step="1000" value="${u.balance}" data-bal-input="${u.id}">
-            <button class="mini-btn" type="button" data-bal-set="${u.id}">SET</button>
-          </div>
-        </td>
-      </tr>
-    `).join('');
-
-    const body = $('#adminHistoryBody');
-    const empty = $('#adminHistoryEmpty');
-    if (!HISTORY.length) { body.innerHTML = ''; empty.classList.remove('hidden'); }
-    else {
-      empty.classList.add('hidden');
-      body.innerHTML = HISTORY.slice(0, 200).map(h => `
-        <tr>
-          <td class="mono">${fmtTime(h.time)}</td>
-          <td style="font-weight:700;color:#fff">${escapeHtml(h.username)}</td>
-          <td><span class="badge type">${h.type}</span></td>
-          <td class="mono" style="color:var(--gold)">${h.pick}</td>
-          <td class="mono" style="color:var(--neon)">${h.result}</td>
-          <td class="mono">${fmtRp(h.bet)}</td>
-          <td><span class="badge ${h.status === 'MENANG' ? 'win' : 'lose'}">${h.status}</span></td>
-        </tr>
-      `).join('');
-    }
-
-    const g = computeStats(HISTORY);
-    $('#agTotal').textContent = g.total;
-    $('#agWin').textContent = g.wins;
-    $('#agLose').textContent = g.losses;
-    $('#agRate').textContent = g.rate + '%';
-
-    setupHovers();
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  }
-
-  /* ---------- Admin handlers ---------- */
-  const range = $('#winChanceRange');
-  range.addEventListener('input', () => {
-    const v = parseInt(range.value, 10);
-    $('#winChanceVal').textContent = v;
-    $('#loseChanceVal').textContent = 100 - v;
-  });
-
-  $('#saveConfigBtn').addEventListener('click', () => {
-    const v = Math.max(0, Math.min(100, parseInt(range.value, 10) || 0));
-    CONFIG.winChance = v;
-    persistConfig();
-    renderHeroMeta();
-    toast('Konfigurasi disimpan: Menang ' + v + '% / Kalah ' + (100 - v) + '%', 'success');
-  });
-
-  $('#adminUsersBody').addEventListener('click', e => {
-    const btn = e.target.closest('[data-bal-set]');
-    if (!btn) return;
-    const id = btn.dataset.balSet;
-    const input = document.querySelector('[data-bal-input="' + id + '"]');
-    const u = USERS.find(x => x.id === id);
-    if (!u || !input) return;
-    const val = Math.floor(Number(input.value));
-    if (isNaN(val) || val < 0) return toast('Nominal saldo tidak valid.', 'error');
-    u.balance = val;
-    persistUsers();
-    renderAdmin();
-    renderBalance();
-    toast('Saldo ' + u.username + ' diatur ke ' + fmtRp(val), 'success');
-  });
-
-  $('#resetHistoryBtn').addEventListener('click', () => {
-    if (!confirm('Reset seluruh riwayat & statistik permainan? Saldo pengguna tidak diubah.')) return;
-    HISTORY = [];
-    persistHistory();
-    renderAdmin();
-    renderUserHistory();
-    renderStats();
-    renderHeroMeta();
-    toast('Riwayat & statistik berhasil direset.', 'success');
-  });
-
-  $('#resetAllBtn').addEventListener('click', () => {
-    if (!confirm('Reset SEMUA data simulasi? Riwayat dihapus dan semua saldo dikembalikan ke ' + fmtRp(START_BALANCE) + '.')) return;
-    HISTORY = [];
-    persistHistory();
-    USERS.forEach(u => { if (u.role !== 'admin') u.balance = START_BALANCE; });
-    persistUsers();
-    CONFIG = { ...DEFAULT_CONFIG };
-    persistConfig();
-    resetDrawUI();
-    renderAll();
-    toast('Semua data simulasi telah direset.', 'success');
-  });
-
-  function renderAll() {
-    renderBalance();
-    renderHeroMeta();
-    renderUserHistory();
-    renderStats();
-    renderAdmin();
-  }
-
-  /* ============================================================
-     INIT
-     ============================================================ */
-  function init() {
-    bootStorage();
-    reloadState();
-
-    if (window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      initLenis();
-    }
-
-    window.addEventListener('storage', e => {
-      if (!e.key || !e.key.startsWith('rasya_')) return;
-      reloadState();
-      if (currentUser()) renderAll();
-    });
-
-    if (CURRENT_ID && currentUser()) {
-      enterApp();
+    if (window.gsap) {
+      gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
     } else {
-      CURRENT_ID = null;
-      authScreen.classList.remove('hidden');
-      mainApp.classList.add('hidden');
-      resetDrawUI();
-      animateAuthIn();
+      function rafLoop(time) { lenis.raf(time); requestAnimationFrame(rafLoop); }
+      requestAnimationFrame(rafLoop);
+    }
+  }
+
+  /* ---------- 4b. GSAP ScrollTrigger — word-by-word titles ---------- */
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (lenis) {
+      lenis.on('scroll', ScrollTrigger.update);
+      ScrollTrigger.defaults({ scroller: window });
     }
 
-    renderHeroMeta();
-    setupHovers();
+    document.querySelectorAll('[data-split-words]').forEach(function (el) {
+      const wordEls = splitWords(el);
+      gsap.fromTo(wordEls,
+        { yPercent: 115, opacity: 0 },
+        {
+          yPercent: 0, opacity: 1,
+          duration: 0.85,
+          stagger: 0.09,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true
+          }
+        }
+      );
+    });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  /* ---------- 4c. Motion — card & contact entrance + press/hover ---------- */
+  if (window.Motion) {
+    const M = window.Motion;
+
+    // Card entrance (via inView)
+    M.inView('.card', function (info) {
+      const i = Array.prototype.indexOf.call(document.querySelectorAll('.card'), info.target);
+      M.animate(info.target,
+        { opacity: [0, 1], y: [55, 0], scale: [0.94, 1] },
+        { duration: 0.75, delay: i * 0.08, easing: [0.22, 1, 0.36, 1] }
+      );
+      info.target.classList.add('in');
+    }, { margin: '-8% 0px -8% 0px' });
+
+    // Contact card entrance
+    M.inView('.contact-card', function (info) {
+      const i = Array.prototype.indexOf.call(document.querySelectorAll('.contact-card'), info.target);
+      M.animate(info.target,
+        { opacity: [0, 1], y: [40, 0] },
+        { duration: 0.6, delay: i * 0.08, easing: [0.22, 1, 0.36, 1] }
+      );
+      info.target.classList.add('in');
+    }, { margin: '-8% 0px -8% 0px' });
+
+    // Hover lift on cards
+    M.hover('.card', function (el) {
+      M.animate(el, { y: -8 }, { duration: 0.35, easing: 'ease-out' });
+      return function () { M.animate(el, { y: 0 }, { duration: 0.35, easing: 'ease-out' }); };
+    });
+
+    // Press animations — buttons (order / contact / float)
+    M.press('.btn-order, .contact-card, .float-wa', function (el) {
+      M.animate(el, { scale: 0.94 }, { duration: 0.1 });
+      return function () { M.animate(el, { scale: 1 }, { duration: 0.4, easing: 'spring' }); };
+    });
+
+    // Press animation — card
+    M.press('.card', function (el) {
+      M.animate(el, { scale: 0.98 }, { duration: 0.12 });
+      return function () { M.animate(el, { scale: 1 }, { duration: 0.38, easing: 'spring' }); };
+    });
   }
 
-})();
+  /* ---------- 4d. Skeleton shimmer → loaded ---------- */
+  document.querySelectorAll('.card-img img').forEach(function (img) {
+    const wrap = img.closest('.card-img');
+    if (!wrap) return;
+
+    function done() { wrap.classList.add('loaded'); }
+
+    if (img.complete && img.naturalWidth) {
+      done();
+    } else {
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+      // safety fallback
+      setTimeout(done, 6000);
+    }
+  });
+
+  /* ---------- 4e. Safety: pastikan card terlihat ---------- */
+  setTimeout(function () {
+    document.querySelectorAll('.card, .contact-card').forEach(function (el) {
+      if (getComputedStyle(el).opacity === '0') {
+        el.style.opacity = '1';
+      }
+    });
+  }, 5000);
+
+});
+
+
+/* ============================================================
+   5. Tahun footer
+   ============================================================ */
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+
 </body>
-        </html>
+</html>
